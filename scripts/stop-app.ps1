@@ -1,4 +1,4 @@
-﻿# Stop running SigARP instances before `make build` / `make run`.
+﻿# Stop running SigxorSecure instances before `make build` / `make run`.
 # The app host keeps its output directory open, so the next `dotnet build`
 # fails with MSB3027 / MSB3021 until the old instance is gone.
 #
@@ -15,7 +15,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 
 if (-not $Project) {
-    $Project = Join-Path $root 'SigARP\SigARP.csproj'
+    $Project = Join-Path $root 'SigxorSecure\SigxorSecure.csproj'
 }
 
 if (-not (Test-Path $Project)) {

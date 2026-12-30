@@ -4,6 +4,14 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased]
+
+### Changed
+- 产品标识按 `BRAND-01`、`BRAND-07` 由 `SigARP` 改为 `SigxorSecure`（工程、解决方案、命名空间、程序集、exe、安装目录、注册表卸载项与自启值、单实例名、更新清单地址与 `SIGXORSECURE_UPDATE_MANIFEST` 环境变量同步）；数据目录改为 `文档\FNSoftware\SigxorSecure\`，首次启动只读导入旧目录 `文档\FNSoftware\SigARP\` 与更早的 `文档\FNSoftware\DevEnv\ArpGuard\` 的设置与事件（幂等、不改不删旧目录）；安装与卸载按 `BRAND-08` 清理旧标识 `SigARP` 与旧显示名遗留的开始菜单目录、快捷方式、安装目录、自启值与卸载项
+- 开始菜单目录统一为无空格的 `SigxorSecure`，目录内同时创建「燧岚 ARP 防护」与「Sigxor Secure」两个启动快捷方式，开始菜单搜索任一名称都能找到（`BRAND-04`、`BRAND-05`）；安装与卸载同步清理旧版中文开始菜单目录与快捷方式
+- 安装程序不再在开始菜单创建卸载快捷方式，卸载改走 Windows「设置 > 应用」；桌面快捷方式改为可选组件且默认不勾选；升级与卸载时清理历史桌面快捷方式
+- 中文显示名按 `BRAND-03` 由「燧岚 ARP 防护」改为「燧岚安全」（窗口标题、托盘提示、关于与更新提示、WebView2 页面、安装程序、卸载项、快捷方式、NOTICE 与文档同步）；开始菜单目录 `SigxorSecure` 内按 `BRAND-05` 只创建「燧岚安全.lnk」一个启动快捷方式，移除英文别名 `Sigxor Secure.lnk`；安装与卸载按 `BRAND-08` 清理旧显示名「燧岚 ARP 防护」与旧英文别名 `Sigxor Secure` 的开始菜单目录、快捷方式、卸载快捷方式与桌面快捷方式
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="SigARP/SigARP.csproj" />
-  <Project Path="SigARP.Tests/SigARP.Tests.csproj" />
-</Solution>

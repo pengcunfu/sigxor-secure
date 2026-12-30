@@ -1,6 +1,6 @@
 # GitHub Actions 发布流水线（.NET 单文件 exe + SHA256 校验）
 # 触发：推送 v*.*.* 标签自动构建、测试并发布 GitHub Release；workflow_dispatch 仅构建产物（不发 Release）。
-# 发版前请同步 VERSION / SigARP/SigARP.csproj / CHANGELOG.md，再推送 vX.Y.Z 标签。
+# 发版前请同步 VERSION / SigxorSecure/SigxorSecure.csproj / CHANGELOG.md，再推送 vX.Y.Z 标签。
 
 name: Release
 
@@ -17,10 +17,10 @@ on:
 
 env:
   DOTNET_VERSION: '10.0.x'
-  SOLUTION: 'SigARP.slnx'
-  CSPROJ: 'SigARP/SigARP.csproj'
-  APP_ID: 'SigARP'
-  PRODUCT_NAME: 'SigARP'
+  SOLUTION: 'SigxorSecure.slnx'
+  CSPROJ: 'SigxorSecure/SigxorSecure.csproj'
+  APP_ID: 'SigxorSecure'
+  PRODUCT_NAME: 'SigxorSecure'
   RUNTIME: 'win-x64'
 
 concurrency:
@@ -75,7 +75,7 @@ jobs:
       - name: 运行单元测试
         shell: pwsh
         run: |
-          dotnet test SigARP.Tests/SigARP.Tests.csproj -c Release --nologo
+          dotnet test SigxorSecure.Tests/SigxorSecure.Tests.csproj -c Release --nologo
           if ($LASTEXITCODE -ne 0) { throw 'dotnet test 失败' }
 
       # 框架依赖单文件（不打包 .NET，体积小；目标机器需已安装 .NET 10 Desktop Runtime）
@@ -171,7 +171,7 @@ jobs:
           $lines = @(
             "## ${{ env.PRODUCT_NAME }} $v",
             "",
-            "Windows ARP 防护工具（界面显示名「燧岚 ARP 防护」）。两种下载方式均需要 .NET 10 Desktop Runtime（x64）。",
+            "Windows ARP 防护工具（界面显示名「燧岚安全」）。两种下载方式均需要 .NET 10 Desktop Runtime（x64）。",
             "",
             "### 下载",
             "",

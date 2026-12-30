@@ -2,12 +2,12 @@
 Add-Type -AssemblyName WindowsBase
 
 $root = Split-Path -Parent $PSScriptRoot
-$designDir = Join-Path $root 'design\sigarp-icon'
+$designDir = Join-Path $root 'design\sigxorsecure-icon'
 $pngDir = Join-Path $designDir 'png'
-$resDir = Join-Path $root 'SigARP\Resources'
+$resDir = Join-Path $root 'SigxorSecure\Resources'
 New-Item -ItemType Directory -Force -Path $pngDir, $resDir | Out-Null
 
-# 与 design\sigarp-icon\sigarp-icon.svg 保持一致（1024 画布）：
+# 与 design\sigxorsecure-icon\sigxorsecure-icon.svg 保持一致（1024 画布）：
 # 红色圆角方块 + 白色盾牌轮廓与对勾。
 $background = [System.Windows.Media.SolidColorBrush](
     [System.Windows.Media.ColorConverter]::ConvertFromString('#DC2626'))
@@ -57,7 +57,7 @@ $sizes = @(16, 24, 32, 48, 64, 128, 256)
 $frames = @()
 foreach ($size in $sizes) {
     $bytes = New-IconPng $size
-    [System.IO.File]::WriteAllBytes((Join-Path $pngDir "sigarp-$size.png"), $bytes)
+    [System.IO.File]::WriteAllBytes((Join-Path $pngDir "sigxorsecure-$size.png"), $bytes)
     $frames += ,@($size, $bytes)
     if ($size -eq 256) {
         [System.IO.File]::WriteAllBytes((Join-Path $resDir 'icon-256.png'), $bytes)
@@ -65,7 +65,7 @@ foreach ($size in $sizes) {
 }
 
 # 组装 ICO：每个尺寸一帧 PNG（Windows Vista+ 支持）。
-$icoPath = Join-Path $designDir 'sigarp.ico'
+$icoPath = Join-Path $designDir 'sigxorsecure.ico'
 $ms = New-Object System.IO.MemoryStream
 $bw = New-Object System.IO.BinaryWriter($ms)
 $bw.Write([uint16]0)

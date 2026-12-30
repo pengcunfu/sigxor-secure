@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 纯 .NET 桌面宿主：WinForms 窗口 + 内嵌 WebView2 页面（无 WPF）。 -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>SigxorSecure</RootNamespace>
+    <AssemblyName>SigxorSecure</AssemblyName>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>SigxorSecure</Product>
+    <Company>燧岚</Company>
+    <Copyright>© 2026 pengcunfu (contact@fireneb.com). All rights reserved.</Copyright>
+    <Authors>燧岚</Authors>
+    <Description>Windows 上的 ARP 防护工具：轮询 IPv4 ARP 表识别欺骗特征，支持静态绑定、网关基线、自动修复与局域网扫描。</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/pengcunfu/sigxor-secure</RepositoryUrl>
+    <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 图标内嵌到程序集，单文件发布后也能读取。 -->
+    <EmbeddedResource Include="Resources\icon.ico" />
+    <!-- 界面资源（HTML / CSS / JS）内嵌，由 WebView2 虚拟域名拦截提供，不落地到磁盘。 -->
+    <EmbeddedResource Include="Web\*.html;Web\*.css;Web\*.js" />
+    <!-- Apache-2.0 §4(d)：NOTICE 随包放在 exe 旁。 -->
+    <Content Include="..\NOTICE" Link="NOTICE" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+</Project>
